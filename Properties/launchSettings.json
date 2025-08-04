@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "TMDB": {
+      "commandName": "Project",
+      "commandLineArgs": "tmdb --type popular\r\n"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}
