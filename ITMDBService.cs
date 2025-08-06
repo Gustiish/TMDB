@@ -4,6 +4,8 @@ namespace TMDB
 {
     public interface ITMDBService
     {
-        Task<MovieDTO?> GetMovieAsync(string type);
+        Task<MovieDTO?> GetMovieListsAsync(string type);
+
+
     }
 }

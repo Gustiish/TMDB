@@ -18,12 +18,12 @@ namespace TMDB
             _client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
         }
 
-        public async Task<MovieDTO?> GetMovieAsync(string type)
+        public async Task<MovieDTO?> GetMovieListsAsync(string type)
         {
+
             HttpResponseMessage response = await _client.GetAsync($"https://api.themoviedb.org/3/movie/{type}");
             if (!response.IsSuccessStatusCode)
-                throw new Exception($"Api failed to request {response.StatusCode}");
-
+                throw new Exception($"Error: {(int)response.StatusCode}");
 
             string content = await response.Content.ReadAsStringAsync();
             var options = new JsonSerializerOptions() { WriteIndented = true };
@@ -34,6 +34,7 @@ namespace TMDB
                 return movie;
             }
             return null;
+
         }
 
 

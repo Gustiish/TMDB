@@ -4,7 +4,6 @@ namespace TMDB.Models
 {
     public class MovieDTO
     {
-        [JsonPropertyName("page")]
         public int Page { get; set; } = 0;
         [JsonPropertyName("results")]
         public Result[]? Results { get; set; }
